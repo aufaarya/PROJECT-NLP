@@ -161,7 +161,9 @@ story += [P("<b>Global Geopolitical Event Prediction: Impact on USD Exchange Rat
           P("Task 3 — Model Refinement &amp; Multimodal Integration",
             ParagraphStyle("st", parent=B, fontSize=10, alignment=1, textColor=colors.HexColor("#555555"))),
           P((f"Team: {TEAM} &nbsp;&nbsp; " if TEAM else "") + f"Members: {MEMBERS}",
-            ParagraphStyle("m", parent=B, fontSize=8, alignment=1)), Spacer(1, 4)]
+            ParagraphStyle("m", parent=B, fontSize=8, alignment=1)),
+          P('Code and data: <link href="https://github.com/aufaarya/PROJECT-NLP/tree/main/PROJECT-NLP/task3" color="#2a78d6">github.com/aufaarya/PROJECT-NLP/tree/main/PROJECT-NLP/task3</link>',
+            ParagraphStyle("lk", parent=B, fontSize=8, alignment=1)), Spacer(1, 4)]
 
 story += [P("<b>Summary.</b> We replace Task 2's count features with learned text representations and fuse them "
             "with exchange-rate history. Text is 71,520 headlines recovered from the GDELT URLs of Task 1 "

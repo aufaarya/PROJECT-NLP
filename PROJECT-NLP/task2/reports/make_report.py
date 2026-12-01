@@ -132,7 +132,8 @@ lsa = summ["lsa_top_terms"]
 
 story = [P("Global Geopolitical Event Prediction:<br/>Impact on USD Exchange Rates", TITLE),
          P("Task 2 — Pipeline Proposal &amp; Baseline Experimentation (revised)", SUB),
-         P(f"Team {TEAM}", SUB), P(MEMBERS, SUB), Spacer(1, 10)]
+         P(f"Team {TEAM}", SUB), P(MEMBERS, SUB),
+         P('Code and data: <link href="https://github.com/aufaarya/PROJECT-NLP/tree/main/PROJECT-NLP/task2" color="#2a78d6">github.com/aufaarya/PROJECT-NLP/tree/main/PROJECT-NLP/task2</link>', SUB), Spacer(1, 10)]
 
 # ------------------------------------------------------------------ summary
 story += [P("Summary", H1), P(
@@ -323,6 +324,7 @@ story += [P("5. Interpretation, limitations and next steps", H1), *bullets([
 ])]
 
 story += [P("Appendix — repository layout and how to run", H2), P(
+    "Repository: <link href='https://github.com/aufaarya/PROJECT-NLP/tree/main/PROJECT-NLP/task2' color='#2a78d6'>https://github.com/aufaarya/PROJECT-NLP/tree/main/PROJECT-NLP/task2</link><br/>"
     "<font face='Courier' size=8>data/raw/ (Task 1 outputs: bi_usd_cleaned.csv, daily_aligned_dataset.csv, GDELT sample) • "
     "data/processed/ (train.csv, val.csv, test.csv, full_features.csv, headline corpus) • src/ (modules above) • "
     "notebook/task2_eda_and_baselines.ipynb • results/ (metrics_val.csv, metrics_test.csv, predictions_*.csv, "

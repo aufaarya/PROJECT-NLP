@@ -58,6 +58,7 @@ python -m nbconvert --to notebook --execute --inplace notebook/task2_eda_and_bas
 | Text (13) | VADER mean / % negative / % positive; TF-IDF (1–2 grams) → LSA 10 components, fit on train only |
 
 ### Result
-No model beats "always UP" (0.579) on the depreciation-heavy test period. Lexicon features improve
+No model clearly beats "always UP" (0.579) on the depreciation-heavy test period: the best,
+LogReg on market features (0.584), is one day ahead and mostly predicts UP. Lexicon features improve
 validation macro-F1 (LogReg 0.478 → 0.567) and test macro-F1, but not accuracy, and all gaps are
 within noise. This is the baseline that Task 3 refines.

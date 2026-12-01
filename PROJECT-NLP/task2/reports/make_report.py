@@ -146,8 +146,9 @@ story += [P("Summary", H1), P(
     f"<b>VADER</b> sentiment and <b>TF-IDF → LSA</b> topics; no embeddings or transformers. Baselines "
     f"use exchange-rate history only (random walk, majority, persistence, {A}, LogReg/GBM); combined "
     f"models add the NLP features (ARIMAX, LogReg/GBM). On a strictly chronological held-out test set "
-    f"({sp['test']['start']} – {sp['test']['end']}, {sp['test']['rows']} days) no model beats the "
-    f"'always UP' rule ({maj_te:.3f}) and none is distinguishable from chance once the 58 % UP base rate "
+    f"({sp['test']['start']} – {sp['test']['end']}, {sp['test']['rows']} days) no model clearly beats the "
+    f"'always UP' rule ({maj_te:.3f}; the best, LogReg on market features at {g(mt, 'LogReg', 'market', 'Accuracy'):.3f}, "
+    f"is one day ahead and mostly predicts UP) and none is distinguishable from chance once the 58 % UP base rate "
     f"is taken into account. News features help on validation (best macro-F1 {best_va.MacroF1:.3f}, "
     f"{best_va.model} {best_va.features}) and raise macro-F1 on test, which motivates the richer text "
     f"representations of Task 3.")]

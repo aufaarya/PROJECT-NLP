@@ -1,5 +1,5 @@
 exog_set,n_features,val_RMSE_bp
-lexicon shock z,7,33.69667202827319
-lexicon log-volume,7,46.367441552835864
+lexicon shock z,7,33.72081021556556
+lexicon log-volume,7,44.41929785838961
 VADER tone,3,33.878725465062494
-lexicon all,19,35.2596991544258
+lexicon all,19,37.53727767036893

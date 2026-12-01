@@ -56,7 +56,7 @@ arrow((62.5, 61), (69.5, 61))
 # ---- row 3: features ----
 section(42, "FEATURES\n(src/features.py)")
 box(6, 35, 36, 14.5, "Market  (9)", "returns r(t) … r(t−4)\nvolatility 5 d, 20 d\nmomentum 5 d, 20 d", "mkt")
-box(48, 35, 36, 14.5, "Lexicon  (19)", "5 categories, whole-word, multi-label\nlog volume / calendar day, share,\nshock z vs past 20 d (shift 1)\n+ Task 1 GDELT event count", "nlp")
+box(48, 35, 36, 14.5, "Lexicon  (19)", "5 categories, multi-label keyword match\nlog volume / calendar day, share,\nshock z vs past 20 d (shift 1)\n+ Task 1 GDELT event count", "nlp")
 box(90, 35, 36, 14.5, "Text  (13)", "VADER: mean, % neg, % pos\nTF-IDF 1–2 gram → LSA (10)\nvocabulary + SVD fit on TRAIN\n(top-60 headlines per day)", "nlp")
 # both row-2 boxes merge into one daily table, which feeds all three feature families
 for x in (34, 98):

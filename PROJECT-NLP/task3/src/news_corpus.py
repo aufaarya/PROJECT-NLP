@@ -2,12 +2,11 @@
 news_corpus.py
 --------------
 GDELT events (Task 1)  ->  one clean headline per article  ->  aligned, salience-ranked
-headline corpus used by every text representation in Task 3.
+headline corpus used by every text representation in Tasks 2 and 3 (same code as Task 2).
 
 Why this step is needed
 -----------------------
-Task 2's text layer (VADER + TF-IDF/LSA) never ran because the NYT article file was not
-available. Task 1's GDELT table has 10.6 M event records but no article text: its
+Task 1's GDELT table has 10.6 M event records but no article text: its
 `event_text` field is a synthetic string of CAMEO codes ("actor1 X actor2 Y event_code 112"),
 which no language model can read meaningfully. However, every record has the SOURCEURL and
 most news sites put the headline in the URL slug:

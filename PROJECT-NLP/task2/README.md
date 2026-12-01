@@ -59,5 +59,5 @@ python -m nbconvert --to notebook --execute --inplace notebook/task2_eda_and_bas
 
 ### Result
 No model beats "always UP" (0.579) on the depreciation-heavy test period. Lexicon features improve
-validation macro-F1 (LogReg 0.478 → 0.555) and test macro-F1/MCC, but not accuracy, and all gaps are
+validation macro-F1 (LogReg 0.478 → 0.567) and test macro-F1, but not accuracy, and all gaps are
 within noise. This is the baseline that Task 3 refines.

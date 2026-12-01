@@ -16,7 +16,7 @@ data/
   processed/        train.csv, val.csv, test.csv (chronological 70/15/15), full_features.csv,
                     feature_groups.json, headline_corpus.parquet (+ csv sample)
   interim/          (git-ignored) headlines_all/aligned.parquet, embedding caches *.npy
-  task2_fred_nyt/   Task 2 data (FRED DTWEXBGS + NYT counts), unchanged
+  task2_fred_nyt/   superseded Task 2 draft data (FRED DTWEXBGS + NYT counts), reference only
 src/
   config.py            paths, whitelist, lexicons, entity gazetteer, model ids, split
   news_corpus.py       GDELT events -> URL-slug headlines -> filter -> align (16:00 WIB) -> top-60/day
@@ -31,14 +31,14 @@ src/
                        McNemar tests, rolling-origin evaluation
   analysis.py          ablation chart, t-SNE/UMAP, permutation importance, topics, error analysis
   evaluate.py          metrics (from Task 2)
-  task2/               Task 2 pipeline, unchanged (python -m src.task2.run_pipeline)
+  task2/               superseded Task 2 draft; features.py (market / shock maths) is still imported
 notebook/
-  task2_eda_and_baselines.ipynb       Task 2 EDA + baselines
+  task2_eda_and_baselines.ipynb       superseded Task 2 draft notebook (NYT/FRED)
   task3_ablation_and_analysis.ipynb   Task 3 ablation (live re-run), robustness, analysis (executed)
 results/           ablation_all.csv, rolling_origin*.csv, regression_metrics.csv, predictions_*.csv,
                    importance_*.csv, error_*.csv, attention_top_headlines.csv, run_summary.json, ...
-  task2/           Task 2 results
-reports/           Task3_Report.pdf, figures/, make_report.py, make_diagram.py; task2/ (Task 2 report)
+  task2/           superseded Task 2 draft results
+reports/           Task3_Report.pdf, figures/, make_report.py, make_diagram.py; task2/ (superseded draft report)
 ```
 
 ### Run
@@ -68,8 +68,9 @@ Text features improve every **validation** score but not **test** direction accu
 rolling-origin AUC is slightly higher with text, and entity features help more for a
 **volatility** target than for direction.
 
-### Note on the Task 2 → Task 3 change
-Task 2 used FRED DTWEXBGS + NYT daily counts, and its text layer never ran because the NYT article
-file was missing. Task 3 uses the course-mandated BI series and the GDELT data from Task 1, and
-re-runs the Task 2 baseline (A) and basic NLP (B) on it so the ablation is like-for-like. The
-original Task 2 experiment is kept in `src/task2`, `data/task2_fred_nyt`, `results/task2`.
+### Continuity with Task 2
+Task 3 uses the Task 2 data, trading days, targets and chronological split unchanged (the revised
+Task 2 is in `PROJECT-NLP/task2`). Model A and Model B are the Task 2 baseline and basic-NLP models;
+their 41 features are identical to Task 2's `full_features.csv`. The folders `src/task2`,
+`data/task2_fred_nyt` and `results/task2` hold an earlier Task 2 draft (NYT counts + FRED index)
+that was superseded; they are kept for reference only.

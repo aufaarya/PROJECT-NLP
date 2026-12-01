@@ -1,9 +1,9 @@
 """
-features_basic.py  -  Model B: the Task 2 "basic NLP" recipe, now run on real text
---------------------------------------------------------------------------------
-Task 2 defined (but could not run on article text) three classical feature families.
-Here they are computed on the GDELT headline stream so Model B is exactly the Task 2
-recipe and the Task 2 -> Task 3 ablation only changes the *representation*:
+features_basic.py  -  Model B: the Task 2 "basic NLP" features
+--------------------------------------------------------------
+The three classical feature families of Task 2, computed on the same GDELT headline stream
+(identical values to Task 2's data/processed/full_features.csv), so the Task 2 -> Task 3
+ablation only changes the *representation*:
 
 1. Lexicon category volume / mix / shock  (Task 2 lexicon, unchanged)
      counted over ALL aligned headlines of the day (volume needs the full stream)

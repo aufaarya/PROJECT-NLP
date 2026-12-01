@@ -181,17 +181,17 @@ story += [P("<b>Summary.</b> We replace Task 2's count features with learned tex
 # ---------------------------------------------------------------- 1
 story.append(P("1. Data used in Task 3 and changes from Task 2", H1))
 story += bullets([
-    "<b>Target – Bank Indonesia JISDOR USD/IDR.</b> Task 2 used the FRED broad dollar index. Task 3 switches to the "
-    "course-mandated Bank Indonesia series produced in Task 1 and re-runs the Task 2 baseline (A) and basic-NLP "
-    "model (B) on it, so all three ablation arms share the same days, split and labels. UP = USD/IDR rises "
+    "<b>Target – Bank Indonesia JISDOR USD/IDR.</b> Task 3 keeps the Task 2 data exactly: the Bank Indonesia series "
+    "produced in Task 1, the same trading days, targets and chronological split. The Task 2 baseline (A) and "
+    "basic-NLP model (B) are the first two ablation arms, so all three arms share the same days, split and labels. UP = USD/IDR rises "
     "(the rupiah weakens). The trading-day conventions are those of Task 2: no forward-fill, and the target is "
     "r<sub>t+1</sub> = ln P<sub>t+1</sub>/P<sub>t</sub>. "
     f"Split 70/15/15: train {sp.loc['train','s'].date()}–{sp.loc['train','e'].date()} ({sp.loc['train','n']} d), "
     f"val –{sp.loc['val','e'].date()} ({sp.loc['val','n']} d), test –{sp.loc['test','e'].date()} "
     f"({sp.loc['test','n']} d). The UP share on test is {sp.loc['test','up']:.1%}, so 'always UP' scores "
     f"{sp.loc['test','up']:.1%}.",
-    "<b>Text: headlines recovered from GDELT URLs.</b> Task 2's text layer never ran because the NYT article file was "
-    "missing. Task 1's GDELT table has no article text either (its <i>event_text</i> is a string of CAMEO codes). "
+    "<b>Text: headlines recovered from GDELT URLs (as in Task 2).</b> Task 1's GDELT table has no article text "
+    "(its <i>event_text</i> is a string of CAMEO codes). "
     "Most news sites put the headline in the URL slug "
     "(<i>/russia-launches-massive-missile-strike-kyiv-2022-10-10/</i>), so we take the path segment with the most "
     f"alphabetic words and strip ids and dates. Filtering: {corp['articles_with_headline']:,} articles from 84 "

@@ -116,7 +116,7 @@ code("""c = mt[(mt.track == 'classification') & mt.model.isin(['LogReg', 'GBM'])
 p = c.pivot(index='features', columns='model', values=['Accuracy', 'MacroF1', 'MCC', 'AUC']).round(3)
 p""")
 md("""**Reading.** On test, 'always UP' (0.579) is the score to beat because the rupiah depreciated. Adding lexicon
-features raises macro-F1 and MCC (fewer one-sided predictions) but not accuracy, and every gap lies inside the
+features raises macro-F1 (fewer one-sided predictions) but not accuracy, and every gap lies inside the
 ±7-point noise band of 178 days. This is the honest baseline that Task 3 builds on.""")
 
 nb["cells"] = C

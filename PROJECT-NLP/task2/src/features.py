@@ -57,11 +57,13 @@ def market_feature_cols():
 # 2. Lexicon features
 # ----------------------------------------------------------------------------
 def lexicon_regex(words):
-    """Whole-word match that also accepts simple inflections (sanction -> sanctions,
-    sanctioned; attack -> attacks). A bare prefix match would let 'war' hit 'warns',
-    'warren' and 'wards', which inflated military counts by about 2 points."""
+    """Word-start (prefix) match, so inflections count: sanction -> sanctions, sanctioned;
+    attack -> attacks; election -> elections. Known limitation: a prefix also catches a few
+    unrelated words ('war' -> 'warns', 'warren'), which over-counts military_conflict by
+    about 2 percentage points of headlines. Kept identical to Task 3's Model B so the
+    Task 2 -> Task 3 ablation uses exactly the same lexicon features."""
     alt = "|".join(re.escape(w) for w in words)
-    return re.compile(r"\b(?:" + alt + r")(?:s|es|ed|ing)?\b", re.I)
+    return re.compile(r"\b(?:" + alt + r")", re.I)
 
 
 def headline_categories(headlines: pd.Series) -> pd.DataFrame:

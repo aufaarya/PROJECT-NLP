@@ -13,8 +13,10 @@ Data streams used in Task 3
              but every record carries the SOURCEURL, and the URL slug of almost every news site
              is the article headline ("/us-imposes-new-sanctions-on-russian-banks-2023..."),
              so we recover one headline per article from the slug.
-* Task 2   : the original FRED DTWEXBGS + NYT-count experiment is kept untouched in
-             src/task2, data/task2_fred_nyt, results/task2 for reference.
+* Task 2   : Task 3 uses the Task 2 data, split and Model A/B features unchanged (see
+             PROJECT-NLP/task2). src/task2, data/task2_fred_nyt and results/task2 hold an
+             earlier, superseded Task 2 draft (NYT counts + FRED index); only its shared
+             feature functions (src/task2/features.py) are still imported.
 """
 from pathlib import Path
 

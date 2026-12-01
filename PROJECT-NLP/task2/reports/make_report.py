@@ -149,7 +149,7 @@ story += [P("Summary", H1), P(
     f"({sp['test']['start']} – {sp['test']['end']}, {sp['test']['rows']} days) no model beats the "
     f"'always UP' rule ({maj_te:.3f}) and none is distinguishable from chance once the 58 % UP base rate "
     f"is taken into account. News features help on validation (best macro-F1 {best_va.MacroF1:.3f}, "
-    f"{best_va.model} {best_va.features}) and raise macro-F1/MCC on test, which motivates the richer text "
+    f"{best_va.model} {best_va.features}) and raise macro-F1 on test, which motivates the richer text "
     f"representations of Task 3.")]
 
 story += [P("Continuity with Task 1", H2), P(
@@ -219,7 +219,7 @@ story += [P("Headline recovery and filtering (src/news_corpus.py):", B), *bullet
 
 story += [P("2.2 Lexicon features: volume, mix and shock (19 features)", H2), P(
     "Each headline is matched against a transparent keyword lexicon for five categories (multi-label, "
-    "whole-word with simple inflections):"),
+    "matched at the start of a word, so inflections such as 'sanctions' or 'elections' count):"),
     table([["Category", "Keywords", "% of headlines"]] + [
         [c.replace("_", " "), ", ".join(config.CATEGORY_KEYWORDS[c]), f"{cat_share[c]:.1%}"]
         for c in config.CATEGORIES], [3.2 * cm, 9.5 * cm, 2.6 * cm]),
@@ -228,7 +228,7 @@ story += [P("2.2 Lexicon features: volume, mix and shock (19 features)", H2), P(
         "<b>category share</b> of the day's headlines: the <i>mix</i> of news, independent of how much GDELT records overall;",
         "<b>news-shock z-score</b>: today's log volume against its mean and std over the previous 20 trading days (past only). "
         "Markets price <i>surprises</i>, not the steady background of war coverage. Example: 25 Feb 2022, the day after Russia's "
-        "invasion, military shock z = 5.0; 2 Mar 2026 (Iran/Hormuz escalation) z = 4.2;",
+        "invasion, military shock z = 5.0; 2 Mar 2026 (Iran/Hormuz escalation) z = 4.0;",
         "the same log volume and shock for Task 1's all-source <b>GDELT event count</b>.",
     ]), P("Why a lexicon first: FX reacts to <i>risk and uncertainty</i> (safe-haven flows into the dollar), "
           "which is closer to 'how much alarming news of type X' than to positive/negative tone, and every "
@@ -312,7 +312,7 @@ story += [P("5. Interpretation, limitations and next steps", H1), *bullets([
     "the 10 LSA axes explain only "
     f"{summ['lsa_explained_variance']:.1%} of TF-IDF variance and mostly track <i>which story</i> is in the news "
     "(Ukraine, Gaza, US courts, North Korea), which shifts from year to year.",
-    "<b>Limitations.</b> URL slugs are truncated, lower-case headlines; counts measure <i>how much</i> news there is, "
+    "<b>Limitations.</b> URL slugs are truncated, lower-case headlines; the prefix match lets 'war' also catch 'warns' or 'warren', over-counting military conflict by about 2 points of headlines; counts measure <i>how much</i> news there is, "
     f"not <i>who</i> is involved; the outlet whitelist is international, so Indonesia-specific news is thin; "
     "the 16:00 WIB cut-off delays some late news by a day (conservative, never early).",
     "<b>Task 3 plan:</b> (1) learned text representations (static Word2Vec/GloVe vs contextual MiniLM/FinBERT) pooled "

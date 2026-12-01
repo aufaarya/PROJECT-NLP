@@ -1,0 +1,5 @@
+# large intermediates (rebuilt by python -m src.news_corpus)
+data/interim/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

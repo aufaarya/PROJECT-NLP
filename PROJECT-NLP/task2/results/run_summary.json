@@ -1,0 +1,279 @@
+{
+  "splits": {
+    "train": {
+      "rows": 826,
+      "start": "2021-09-29",
+      "end": "2025-02-25",
+      "up_share": 0.5581113801452785
+    },
+    "val": {
+      "rows": 177,
+      "start": "2025-02-26",
+      "end": "2025-11-25",
+      "up_share": 0.519774011299435
+    },
+    "test": {
+      "rows": 178,
+      "start": "2025-11-26",
+      "end": "2026-08-31",
+      "up_share": 0.5786516853932584
+    }
+  },
+  "arima_order": [
+    0,
+    0,
+    2
+  ],
+  "arimax_exog_set": "lexicon shock z",
+  "classifier_params": {
+    "LogReg|market": {
+      "C": 0.1
+    },
+    "LogReg|market+lexicon": {
+      "C": 0.01
+    },
+    "LogReg|market+text": {
+      "C": 10.0
+    },
+    "LogReg|market+lexicon+text": {
+      "C": 10.0
+    },
+    "GBM|market": {
+      "depth": 2,
+      "lr": 0.03,
+      "n_iter": 300
+    },
+    "GBM|market+lexicon": {
+      "depth": 2,
+      "lr": 0.1,
+      "n_iter": 300
+    },
+    "GBM|market+text": {
+      "depth": 3,
+      "lr": 0.1,
+      "n_iter": 300
+    },
+    "GBM|market+lexicon+text": {
+      "depth": 3,
+      "lr": 0.03,
+      "n_iter": 300
+    }
+  },
+  "feature_sets": {
+    "market": [
+      "ret_lag0",
+      "ret_lag1",
+      "ret_lag2",
+      "ret_lag3",
+      "ret_lag4",
+      "vol_5",
+      "vol_20",
+      "mom_5",
+      "mom_20"
+    ],
+    "market+lexicon": [
+      "ret_lag0",
+      "ret_lag1",
+      "ret_lag2",
+      "ret_lag3",
+      "ret_lag4",
+      "vol_5",
+      "vol_20",
+      "mom_5",
+      "mom_20",
+      "log_military_conflict",
+      "log_sanctions",
+      "log_diplomacy",
+      "log_trade_conflict",
+      "log_political_crisis",
+      "log_total_articles",
+      "share_military_conflict",
+      "share_sanctions",
+      "share_diplomacy",
+      "share_trade_conflict",
+      "share_political_crisis",
+      "shock_military_conflict",
+      "shock_sanctions",
+      "shock_diplomacy",
+      "shock_trade_conflict",
+      "shock_political_crisis",
+      "shock_total_articles",
+      "log_gdelt_events",
+      "shock_gdelt_events"
+    ],
+    "market+text": [
+      "ret_lag0",
+      "ret_lag1",
+      "ret_lag2",
+      "ret_lag3",
+      "ret_lag4",
+      "vol_5",
+      "vol_20",
+      "mom_5",
+      "mom_20",
+      "vader_mean",
+      "vader_neg_share",
+      "vader_pos_share",
+      "lsa_0",
+      "lsa_1",
+      "lsa_2",
+      "lsa_3",
+      "lsa_4",
+      "lsa_5",
+      "lsa_6",
+      "lsa_7",
+      "lsa_8",
+      "lsa_9"
+    ],
+    "market+lexicon+text": [
+      "ret_lag0",
+      "ret_lag1",
+      "ret_lag2",
+      "ret_lag3",
+      "ret_lag4",
+      "vol_5",
+      "vol_20",
+      "mom_5",
+      "mom_20",
+      "log_military_conflict",
+      "log_sanctions",
+      "log_diplomacy",
+      "log_trade_conflict",
+      "log_political_crisis",
+      "log_total_articles",
+      "share_military_conflict",
+      "share_sanctions",
+      "share_diplomacy",
+      "share_trade_conflict",
+      "share_political_crisis",
+      "shock_military_conflict",
+      "shock_sanctions",
+      "shock_diplomacy",
+      "shock_trade_conflict",
+      "shock_political_crisis",
+      "shock_total_articles",
+      "log_gdelt_events",
+      "shock_gdelt_events",
+      "vader_mean",
+      "vader_neg_share",
+      "vader_pos_share",
+      "lsa_0",
+      "lsa_1",
+      "lsa_2",
+      "lsa_3",
+      "lsa_4",
+      "lsa_5",
+      "lsa_6",
+      "lsa_7",
+      "lsa_8",
+      "lsa_9"
+    ]
+  },
+  "lsa_top_terms": {
+    "lsa_0": [
+      "ukraine",
+      "russia",
+      "war",
+      "says",
+      "russia ukraine",
+      "ukraine war",
+      "russian",
+      "putin"
+    ],
+    "lsa_1": [
+      "court",
+      "supreme",
+      "supreme court",
+      "trump",
+      "case",
+      "biden",
+      "rejects",
+      "says"
+    ],
+    "lsa_2": [
+      "israel",
+      "says",
+      "gaza",
+      "china",
+      "hamas",
+      "korea",
+      "biden",
+      "iran"
+    ],
+    "lsa_3": [
+      "israel",
+      "war",
+      "gaza",
+      "hamas",
+      "israel hamas",
+      "hamas war",
+      "israeli",
+      "ukraine war"
+    ],
+    "lsa_4": [
+      "trump",
+      "biden",
+      "donald",
+      "donald trump",
+      "says",
+      "new",
+      "judge",
+      "election"
+    ],
+    "lsa_5": [
+      "trump",
+      "korea",
+      "north",
+      "north korea",
+      "war",
+      "donald",
+      "donald trump",
+      "south korea"
+    ],
+    "lsa_6": [
+      "china",
+      "war",
+      "taiwan",
+      "biden",
+      "trump",
+      "israel",
+      "south",
+      "china sea"
+    ],
+    "lsa_7": [
+      "biden",
+      "says",
+      "russia",
+      "joe",
+      "joe biden",
+      "biden administration",
+      "administration",
+      "israel"
+    ],
+    "lsa_8": [
+      "biden",
+      "russian",
+      "ukraine",
+      "man",
+      "joe",
+      "joe biden",
+      "biden administration",
+      "administration"
+    ],
+    "lsa_9": [
+      "russia",
+      "man",
+      "west",
+      "bank",
+      "new",
+      "israel",
+      "government",
+      "west bank"
+    ]
+  },
+  "lsa_explained_variance": 0.02419786980033245,
+  "aligned_headlines": 1048778,
+  "corpus_headlines": 71520,
+  "vader_neg_share": 0.5011325503355705,
+  "vader_pos_share": 0.16900167785234899
+}
